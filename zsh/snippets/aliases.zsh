@@ -8,10 +8,10 @@ fi
 
 # Use 'eza' (or 'exa') instead of 'ls' for better visuals
 if command -v eza >/dev/null 2>&1; then
-    alias ls="eza --icons"
-    alias ll="eza -alF --icons"
-    alias la="eza -a --icons"
-    alias l="eza -F --icons"
+    alias ls="eza --icons=auto"
+    alias ll="eza -alF --icons=auto"
+    alias la="eza -a --icons=auto"
+    alias l="eza -F --icons=auto"
 else
     # Fallback to standard ls if eza is not installed
     alias ls="ls --color=auto"
