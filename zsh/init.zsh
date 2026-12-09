@@ -5,7 +5,7 @@ _dotfiles=${0:a:h:h}
 # =============================================================================
 # Define the root directory for Aqua and add it to the PATH so managed tools
 # (like fzf, bat, exa, etc.) are available immediately.
-export AQUA_ROOT_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua"
+export AQUA_ROOT_DIR="${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}"
 export PATH="${AQUA_ROOT_DIR}/bin:$PATH"
 
 # Specify the global configuration file location for Aqua
