@@ -9,7 +9,7 @@
 #   - all
 registries:
 - type: standard
-  ref: v4.539.0 # renovate: depName=aquaproj/aqua-registry
+  ref: v4.591.0 # renovate: depName=aquaproj/aqua-registry
 - name: local
   type: local
   path: registry.yaml
@@ -38,3 +38,4 @@ packages:
 - name: zellij-org/zellij@v0.44.3
 - name: gohugoio/hugo@v0.166.0
 - name: yarnpkg/berry@@yarnpkg/cli/4.18.0
+- name: Skardyy/mcat@v0.6.9
