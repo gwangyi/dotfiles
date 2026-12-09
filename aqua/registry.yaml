@@ -7,3 +7,51 @@ packages:
       - name: dlv
     version_constraint: "false"
     path: github.com/go-delve/delve/cmd/dlv
+  - type: github_release
+    repo_owner: wezterm
+    repo_name: wezterm
+    description: A GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust
+    link: https://wezterm.org/
+    supported_envs:
+      - darwin
+      - linux/amd64
+      - windows/amd64
+    rosetta2: true
+    windows_arm_emulation: true
+    asset: WezTerm-{{.Version}}-Ubuntu20.04.AppImage
+    format: raw
+    files:
+      - name: wezterm
+    checksum:
+      type: github_release
+      asset: "{{.Asset}}.sha256"
+      file_format: regexp
+      algorithm: sha256
+      pattern:
+        checksum: ^(\b[A-Fa-f0-9]{64}\b)
+        file: "^\\b[A-Fa-f0-9]{64}\\b\\s+(\\S+)$"
+    overrides:
+      - goos: darwin
+        asset: WezTerm-macos-{{.Version}}.zip
+        format: zip
+        files:
+          - name: wezterm
+            src: WezTerm-macos-{{.Version}}/WezTerm.app/Contents/MacOS/wezterm
+          - name: wezterm-gui
+            src: WezTerm-macos-{{.Version}}/WezTerm.app/Contents/MacOS/wezterm-gui
+          - name: wezterm-mux-server
+            src: WezTerm-macos-{{.Version}}/WezTerm.app/Contents/MacOS/wezterm-mux-server
+          - name: strip-ansi-escapes
+            src: WezTerm-macos-{{.Version}}/WezTerm.app/Contents/MacOS/strip-ansi-escapes
+      - goos: windows
+        asset: WezTerm-windows-{{.Version}}.zip
+        format: zip
+        files:
+          - name: wezterm
+            src: WezTerm-windows-{{.Version}}/wezterm
+          - name: wezterm-gui
+            src: WezTerm-windows-{{.Version}}/wezterm-gui
+          - name: wezterm-mux-server
+            src: WezTerm-windows-{{.Version}}/wezterm-mux-server
+          - name: strip-ansi-escapes
+            src: WezTerm-windows-{{.Version}}/strip-ansi-escapes

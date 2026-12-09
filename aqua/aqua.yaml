@@ -39,3 +39,5 @@ packages:
 - name: gohugoio/hugo@v0.166.0
 - name: yarnpkg/berry@@yarnpkg/cli/4.18.0
 - name: Skardyy/mcat@v0.6.9
+- name: wezterm/wezterm@20240203-110809-5046fc22
+  registry: local
